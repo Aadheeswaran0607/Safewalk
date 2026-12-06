@@ -1,126 +1,376 @@
-<!DOCTYPE html><html>
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>SafeWalk Register</title><style>
-    body {
-        margin: 0;
-        font-family: 'Segoe UI', sans-serif;
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: linear-gradient(135deg, #1e3c72, #2a5298);
-        color: white;
-    }
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    .card {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(15px);
-        padding: 40px;
-        border-radius: 20px;
-        width: 320px;
-        text-align: center;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    }
+    <title>SafeWalk | Create Account</title>
 
-    h2 {
-        margin-bottom: 20px;
-    }
+    <link rel="stylesheet" href="css/safewalk.css">
+</head>
 
-    input {
-        width: 100%;
-        padding: 12px;
-        margin: 10px 0;
-        border: none;
-        border-radius: 10px;
-        outline: none;
-    }
+<body class="auth-page">
 
-    button {
-        width: 100%;
-        padding: 14px;
-        border: none;
-        border-radius: 12px;
-        background: #00c853;
-        color: white;
-        font-size: 16px;
-        cursor: pointer;
-        transition: 0.3s;
-    }
+<main class="auth-layout">
 
-    button:hover {
-        transform: scale(1.05);
-        opacity: 0.9;
-    }
+    <!-- LEFT SIDE: BRANDING -->
+    <section class="auth-showcase">
 
-    .link {
-        margin-top: 15px;
-        cursor: pointer;
-        font-size: 14px;
-    }
+        <a href="index.html" class="auth-brand">
+            <span class="auth-brand-mark">S</span>
+            <span>SafeWalk</span>
+        </a>
 
-    #status {
-        margin-top: 10px;
-        font-size: 14px;
-    }
-</style>
+        <div class="auth-showcase-content">
 
-</head><body><div class="card"><h2>📝 Register</h2>
+            <span class="auth-eyebrow">
+                YOUR SAFETY JOURNEY STARTS HERE
+            </span>
 
-    <input type="text" id="name" placeholder="Name">
-    <input type="text" id="email" placeholder="Email">
-    <input type="password" id="password" placeholder="Password">
-    <input type="text" id="phone" placeholder="Phone Number">
+            <h1>
+                Stay prepared.<br>
+                Stay connected.
+            </h1>
 
-    <button onclick="register()">Create Account</button>
+            <p>
+                Create your SafeWalk account and take
+                a step towards staying connected with
+                the people who matter most.
+            </p>
 
-    <p class="link" onclick="goToLogin()">Already have an account? Login</p>
+            <div class="auth-feature-list">
 
-    <p id="status"></p>
+                <div class="auth-feature">
+                    <span class="auth-feature-icon">👤</span>
+                    <span>Create your personal account</span>
+                </div>
 
-</div><script>
+                <div class="auth-feature">
+                    <span class="auth-feature-icon">📞</span>
+                    <span>Manage emergency contacts</span>
+                </div>
+
+                <div class="auth-feature">
+                    <span class="auth-feature-icon">🚨</span>
+                    <span>Get ready for emergency situations</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="auth-showcase-footer">
+            SafeWalk · Personal Safety Companion
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDE: REGISTER FORM -->
+    <section class="auth-form-panel">
+
+        <div class="auth-form-wrap">
+
+            <!-- MOBILE BRANDING -->
+            <div class="auth-mobile-brand">
+
+                <a href="index.html" class="auth-brand">
+                    <span class="auth-brand-mark">S</span>
+                    <span>SafeWalk</span>
+                </a>
+
+            </div>
+
+
+            <span class="auth-eyebrow">
+                GET STARTED
+            </span>
+
+            <h2>Create your account</h2>
+
+            <p class="auth-description">
+                Join SafeWalk and get started today.
+            </p>
+
+
+            <!-- REGISTER FORM -->
+            <form id="registerForm" onsubmit="register(event)">
+
+
+                <!-- NAME -->
+                <div class="auth-field">
+
+                    <label for="name">
+                        Full name
+                    </label>
+
+                    <input
+                            type="text"
+                            id="name"
+                            class="sw-input"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="auth-field">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input
+                            type="email"
+                            id="email"
+                            class="sw-input"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="auth-field">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="auth-password-wrap">
+
+                        <input
+                                type="password"
+                                id="password"
+                                class="sw-input"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                required
+                        >
+
+                        <button
+                                type="button"
+                                id="passwordToggle"
+                                class="auth-toggle"
+                                onclick="togglePassword()"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PHONE -->
+                <div class="auth-field">
+
+                    <label for="phone">
+                        Phone number
+                    </label>
+
+                    <input
+                            type="tel"
+                            id="phone"
+                            class="sw-input"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel"
+                            required
+                    >
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+                <button
+                        type="submit"
+                        class="sw-btn sw-btn-primary auth-submit"
+                >
+                    Create account
+                    <span>→</span>
+                </button>
+
+
+                <!-- STATUS -->
+                <p
+                        id="status"
+                        class="auth-status"
+                        aria-live="polite"
+                ></p>
+
+
+            </form>
+
+
+            <!-- LOGIN LINK -->
+            <div class="auth-register">
+
+                Already have an account?
+
+                <a href="login.html">
+                    Sign in
+                </a>
+
+            </div>
+
+
+            <div class="auth-bottom-note">
+                SafeWalk · Personal Safety Companion
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
     const BASE_URL = window.location.origin;
 
-    function register() {
 
-        let name = document.getElementById("name").value;
-        let email = document.getElementById("email").value;
-        let password = document.getElementById("password").value;
-        let phone = document.getElementById("phone").value;
+    // REGISTER FUNCTION
+    async function register(event) {
 
-        let msg = document.getElementById("status");
-        msg.innerText = "Creating account...";
-        msg.style.color = "white";
+        event.preventDefault();
 
-        fetch(BASE_URL + "/user/register", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                name: name,
-                email: email,
-                password: password,
-                phone: phone
-            })
-        })
-        .then(res => res.json())
-        .then(data => {
-            msg.innerText = "✅ Account Created";
-            msg.style.color = "lime";
+        const name = document.getElementById("name").value.trim();
+
+        const email = document.getElementById("email").value.trim();
+
+        const password = document.getElementById("password").value;
+
+        const phone = document.getElementById("phone").value.trim();
+
+        const msg = document.getElementById("status");
+
+        const button = document.querySelector(".auth-submit");
+
+
+        // BASIC VALIDATION
+        if (!name || !email || !password || !phone) {
+
+            msg.innerText = "Please fill in all fields.";
+
+            msg.style.color = "#E5484D";
+
+            return;
+        }
+
+
+        msg.innerText = "Creating your account...";
+
+        msg.style.color = "#0F766E";
+
+        button.disabled = true;
+
+        button.innerText = "Creating account...";
+
+
+        try {
+
+            const response = await fetch(BASE_URL + "/user/register", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    name: name,
+                    email: email,
+                    password: password,
+                    phone: phone
+
+                })
+
+            });
+
+
+            const responseText = await response.text();
+
+            let data = {};
+
+            try {
+
+                data = responseText ? JSON.parse(responseText) : {};
+
+            } catch (error) {
+
+                data = {};
+
+            }
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.message || "Registration failed. Please try again."
+                );
+
+            }
+
+
+            msg.innerText = "Account created successfully!";
+
+            msg.style.color = "#16A34A";
+
 
             setTimeout(() => {
+
                 window.location.href = "login.html";
+
             }, 1000);
-        })
-        .catch(err => {
-            msg.innerText = "❌ Error creating account";
-            msg.style.color = "red";
-        });
+
+
+        } catch (error) {
+
+            msg.innerText = error.message || "Unable to create account.";
+
+            msg.style.color = "#E5484D";
+
+            button.disabled = false;
+
+            button.innerHTML = 'Create account <span>→</span>';
+
+        }
+
     }
 
-    function goToLogin(){
-        window.location.href = "login.html";
+
+
+    // PASSWORD VISIBILITY
+    function togglePassword() {
+
+        const input = document.getElementById("password");
+
+        const button = document.getElementById("passwordToggle");
+
+        const isPassword = input.type === "password";
+
+
+        input.type = isPassword ? "text" : "password";
+
+        button.textContent = isPassword ? "Hide" : "Show";
+
+        button.setAttribute(
+            "aria-label",
+            isPassword ? "Hide password" : "Show password"
+        );
+
     }
-</script></body>
+
+</script>
+
+</body>
 </html>

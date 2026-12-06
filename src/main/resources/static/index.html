@@ -1,12 +1,793 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>SafeWalk</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SafeWalk | Your Personal Safety Companion</title>
+
+    <link rel="stylesheet" href="css/safewalk.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #FFFFFF;
+            color: #101828;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* NAVIGATION */
+
+        .landing-nav {
+            background: #101828;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .landing-brand {
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+        }
+
+        .landing-brand span {
+            color: #2DD4BF;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #D0D5DD;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2DD4BF;
+        }
+
+        .nav-login {
+            padding: 10px 19px;
+            border: 1px solid #475467;
+            border-radius: 8px;
+        }
+
+        .nav-register {
+            padding: 11px 20px;
+            background: #0F766E;
+            color: white !important;
+            border-radius: 8px;
+        }
+
+        .nav-register:hover {
+            background: #115E59;
+        }
+
+
+        /* HERO SECTION */
+
+        .hero {
+            background: linear-gradient(125deg, #101828 0%, #173B46 55%, #115E59 100%);
+            color: white;
+            padding: 85px 7%;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 1150px;
+            width: 100%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(45,212,191,0.13);
+            color: #5EEAD4;
+            border: 1px solid rgba(45,212,191,0.3);
+            border-radius: 30px;
+            padding: 8px 15px;
+            font-size: 12px;
+            font-weight: 650;
+            margin-bottom: 23px;
+        }
+
+        .hero h1 {
+            color: #FFFFFF;
+            font-size: clamp(36px, 5vw, 55px);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin: 0 0 22px;
+            max-width: 650px;
+        }
+
+        .hero h1 span {
+            color: #5EEAD4;
+        }
+
+        .hero-description {
+            color: #D0D5DD;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 570px;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .hero-primary {
+            background: #14B8A6;
+            color: #FFFFFF;
+        }
+
+        .hero-primary:hover {
+            background: #0D9488;
+            transform: translateY(-2px);
+        }
+
+        .hero-secondary {
+            color: white;
+            border: 1px solid rgba(255,255,255,0.35);
+        }
+
+        .hero-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .hero-note {
+            color: #98A2B3;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+
+        /* HERO VISUAL */
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .safety-visual-card {
+            width: 275px;
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.17);
+            border-radius: 25px;
+            padding: 35px 25px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+        }
+
+        .shield-icon {
+            width: 105px;
+            height: 105px;
+            border-radius: 30px;
+            margin: 0 auto 23px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(45,212,191,0.15);
+            font-size: 58px;
+        }
+
+        .safety-visual-card h3 {
+            color: #FFFFFF;
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .safety-visual-card p {
+            color: #D0D5DD;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+
+        /* COMMON SECTIONS */
+
+        .section-container {
+            max-width: 1120px;
+            margin: auto;
+            padding: 75px 24px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-label {
+            color: #0F766E;
+            font-size: 12px;
+            font-weight: 750;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+            margin: 13px 0;
+            color: #101828;
+        }
+
+        .section-heading p {
+            color: #667085;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: auto;
+        }
+
+
+        /* FEATURES */
+
+        .features-section {
+            background: #F8FAFC;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #EAECF0;
+            border-radius: 17px;
+            padding: 28px;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(16,24,40,0.07);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            background: #CCFBF1;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+            margin-bottom: 21px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            margin: 0 0 12px;
+        }
+
+        .feature-card p {
+            color: #667085;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+
+        /* HOW IT WORKS */
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0F766E;
+            color: white;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: 750;
+            margin: 0 auto 20px;
+        }
+
+        .step-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            color: #667085;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+
+        /* CTA */
+
+        .cta-section {
+            background: linear-gradient(120deg, #101828, #115E59);
+            padding: 65px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 30px;
+            margin: 0 0 14px;
+        }
+
+        .cta-section p {
+            color: #D0D5DD;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 auto 27px;
+            max-width: 550px;
+        }
+
+
+        /* SAFETY NOTICE */
+
+        .safety-notice {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 18px 22px;
+            background: #FFFAEB;
+            border: 1px solid #FEDF89;
+            border-radius: 12px;
+            color: #93370D;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+
+        /* FOOTER */
+
+        .landing-footer {
+            background: #101828;
+            color: #98A2B3;
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 12px;
+        }
+
+        .landing-footer strong {
+            color: #2DD4BF;
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 800px) {
+
+            .hero {
+                padding: 65px 6%;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 45px;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .landing-nav {
+                padding: 15px 5%;
+            }
+
+            .landing-brand {
+                font-size: 21px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-login {
+                padding: 9px 11px;
+            }
+
+            .nav-register {
+                padding: 10px 12px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                color: #FFFFFF;
+                font-size: 37px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .section-container {
+                padding: 60px 18px;
+            }
+
+            .section-heading h2 {
+                font-size: 26px;
+            }
+
+            .features-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                padding: 24px;
+            }
+
+            .cta-section h2 {
+                font-size: 25px;
+            }
+
+            .safety-notice {
+                margin: 25px 16px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
 </head>
+
+
 <body>
-<script>
-    window.location.href = "/login.html";
-</script>
+
+<!-- NAVIGATION -->
+
+<header class="landing-nav">
+
+    <div class="landing-brand">
+        Safe<span>Walk</span> 🛡️
+    </div>
+
+    <nav class="nav-links">
+
+        <a href="#features">Features</a>
+
+        <a href="#how-it-works">How It Works</a>
+
+        <a href="login.html" class="nav-login">Login</a>
+
+        <a href="register.html" class="nav-register">Get Started</a>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div>
+
+            <span class="hero-tag">
+                🛡️ YOUR PERSONAL SAFETY COMPANION
+            </span>
+
+            <h1>
+                Your Safety.<br>
+                Your <span>Priority.</span>
+            </h1>
+
+            <p class="hero-description">
+                SafeWalk helps you stay prepared by keeping your
+                trusted emergency contacts organized and making it
+                easier to share your current location when you need help.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="register.html" class="hero-btn hero-primary">
+                    Get Started →
+                </a>
+
+                <a href="login.html" class="hero-btn hero-secondary">
+                    Login to SafeWalk
+                </a>
+
+            </div>
+
+            <p class="hero-note">
+                Set up your trusted contacts and be prepared.
+            </p>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="safety-visual-card">
+
+                <div class="shield-icon">
+                    🛡️
+                </div>
+
+                <h3>Stay Prepared</h3>
+
+                <p>
+                    Your trusted contacts and safety tools
+                    in one convenient place.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+
+<section class="features-section" id="features">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+
+            <span class="section-label">OUR FEATURES</span>
+
+            <h2>Safety Made Simpler</h2>
+
+            <p>
+                Useful tools designed to help you organize
+                your emergency information and stay prepared.
+            </p>
+
+        </div>
+
+
+        <div class="features-grid">
+
+            <article class="feature-card">
+
+                <div class="feature-icon">👥</div>
+
+                <h3>Emergency Contacts</h3>
+
+                <p>
+                    Save the names and phone numbers of trusted people
+                    who can support you during an emergency.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <div class="feature-icon">📍</div>
+
+                <h3>Location Sharing</h3>
+
+                <p>
+                    Retrieve your current location and prepare a
+                    Google Maps location link to share with your contacts.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <div class="feature-icon">🚨</div>
+
+                <h3>SOS Assistance</h3>
+
+                <p>
+                    Start the SOS workflow from your dashboard,
+                    save an emergency alert and open WhatsApp
+                    sharing options for your saved contacts.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section id="how-it-works">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+
+            <span class="section-label">SIMPLE PROCESS</span>
+
+            <h2>How SafeWalk Works</h2>
+
+            <p>
+                Get started with a few simple steps.
+            </p>
+
+        </div>
+
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+
+                <div class="step-number">1</div>
+
+                <h3>Create Your Account</h3>
+
+                <p>
+                    Register with your details and
+                    access your personal SafeWalk dashboard.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">2</div>
+
+                <h3>Add Trusted Contacts</h3>
+
+                <p>
+                    Save the names and mobile numbers
+                    of people you trust.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">3</div>
+
+                <h3>Use the SOS Feature</h3>
+
+                <p>
+                    Start the SOS process, retrieve your location
+                    and share the prepared alert through WhatsApp.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="cta-section">
+
+    <h2>Take a Step Towards Being Prepared</h2>
+
+    <p>
+        Create your SafeWalk account, save your trusted contacts
+        and explore the safety features.
+    </p>
+
+    <a href="register.html" class="hero-btn hero-primary">
+        Create Your Account →
+    </a>
+
+</section>
+
+
+<!-- SAFETY NOTICE -->
+
+<div class="safety-notice">
+
+    <strong>Important Safety Notice:</strong>
+
+    SafeWalk is a personal safety web application developed
+    to help users organize emergency contacts and share location
+    information. WhatsApp messages require the user to review
+    and press Send. SafeWalk does not guarantee message delivery
+    and does not replace official emergency services.
+    In India, call 112 for immediate emergency assistance.
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer class="landing-footer">
+
+    <div>
+        <strong>SafeWalk</strong> © 2026
+    </div>
+
+    <p>
+        Your Safety, Our Priority.
+    </p>
+
+</footer>
+
+
 </body>
 </html>

@@ -1,126 +1,349 @@
-<!DOCTYPE html><html>
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>SafeWalk Login</title><style>
-    body {
-        margin: 0;
-        font-family: 'Segoe UI', sans-serif;
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: linear-gradient(135deg, #1e3c72, #2a5298);
-        color: white;
-    }
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    .card {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(15px);
-        padding: 40px;
-        border-radius: 20px;
-        width: 320px;
-        text-align: center;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    }
+    <title>SafeWalk | Login</title>
 
-    h2 {
-        margin-bottom: 20px;
-    }
+    <link rel="stylesheet" href="css/safewalk.css">
+</head>
 
-    input {
-        width: 100%;
-        padding: 12px;
-        margin: 10px 0;
-        border: none;
-        border-radius: 10px;
-        outline: none;
-    }
+<body class="auth-page">
 
-    button {
-        width: 100%;
-        padding: 14px;
-        border: none;
-        border-radius: 12px;
-        background: #ff1744;
-        color: white;
-        font-size: 16px;
-        cursor: pointer;
-        transition: 0.3s;
-    }
+<main class="auth-layout">
 
-    button:hover {
-        transform: scale(1.05);
-        opacity: 0.9;
-    }
+    <!-- LEFT SIDE: BRANDING -->
+    <section class="auth-showcase">
 
-    .link {
-        margin-top: 15px;
-        cursor: pointer;
-        font-size: 14px;
-    }
+        <a href="index.html" class="auth-brand">
+            <span class="auth-brand-mark">S</span>
+            <span>SafeWalk</span>
+        </a>
 
-    #status {
-        margin-top: 10px;
-        font-size: 14px;
-    }
-</style>
+        <div class="auth-showcase-content">
 
-</head><body><div class="card"><h2>🔐 SafeWalk</h2>
+            <span class="auth-eyebrow">
+                PERSONAL SAFETY, REIMAGINED
+            </span>
 
-    <input type="text" id="email" placeholder="Email">
-    <input type="password" id="password" placeholder="Password">
+            <h1>
+                Your safety.<br>
+                Always within reach.
+            </h1>
 
-    <button onclick="login()">Login</button>
+            <p>
+                Stay connected to the people who matter.
+                Your personal safety companion helps you
+                stay prepared and connected when it matters most.
+            </p>
 
-    <p class="link" onclick="goToRegister()">New user? Register</p>
+            <div class="auth-feature-list">
 
-    <p id="status"></p>
+                <div class="auth-feature">
+                    <span class="auth-feature-icon">🛡️</span>
+                    <span>Personal safety dashboard</span>
+                </div>
 
-</div><script>
+                <div class="auth-feature">
+                    <span class="auth-feature-icon">📍</span>
+                    <span>Location sharing support</span>
+                </div>
+
+                <div class="auth-feature">
+                    <span class="auth-feature-icon">🚨</span>
+                    <span>Emergency contact management</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="auth-showcase-footer">
+            Designed to help you stay connected.
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDE: LOGIN FORM -->
+    <section class="auth-form-panel">
+
+        <div class="auth-form-wrap">
+
+            <!-- Mobile branding -->
+            <div class="auth-mobile-brand">
+                <a href="index.html" class="auth-brand">
+                    <span class="auth-brand-mark">S</span>
+                    <span>SafeWalk</span>
+                </a>
+            </div>
+
+            <span class="auth-eyebrow">
+                WELCOME BACK
+            </span>
+
+            <h2>Sign in to SafeWalk</h2>
+
+            <p class="auth-description">
+                Enter your account details to continue.
+            </p>
+
+
+            <!-- EMAIL -->
+            <div class="auth-field">
+
+                <label for="email">
+                    Email address
+                </label>
+
+                <input
+                        type="email"
+                        id="email"
+                        class="sw-input"
+                        placeholder="you@example.com"
+                        autocomplete="username"
+                        required
+                >
+
+            </div>
+
+
+            <!-- PASSWORD -->
+            <div class="auth-field">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <div class="auth-password-wrap">
+
+                    <input
+                            type="password"
+                            id="password"
+                            class="sw-input"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                    >
+
+                    <button
+                            type="button"
+                            id="passwordToggle"
+                            class="auth-toggle"
+                            onclick="togglePassword()"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGIN BUTTON -->
+            <button
+                    type="button"
+                    class="sw-btn sw-btn-primary auth-submit"
+                    onclick="login()"
+            >
+                Sign in
+                <span>→</span>
+            </button>
+
+
+            <!-- STATUS MESSAGE -->
+            <p
+                    id="status"
+                    class="auth-status"
+                    aria-live="polite"
+            ></p>
+
+
+            <!-- REGISTER LINK -->
+            <div class="auth-register">
+
+                Don't have an account?
+
+                <a
+                        href="register.html"
+                        onclick="goToRegister(); return false;"
+                >
+                    Create account
+                </a>
+
+            </div>
+
+            <div class="auth-bottom-note">
+                SafeWalk · Personal Safety Companion
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+// Clear login form when browser restores this page
+window.addEventListener("pageshow", function(event) {
+
+    document.getElementById("email").value = "";
+    document.getElementById("password").value = "";
+
+    const passwordInput = document.getElementById("password");
+    passwordInput.type = "password";
+
+    document.getElementById("passwordToggle").textContent = "Show";
+
+    document.getElementById("status").innerText = "";
+
+});
+
+
+<!-- JAVASCRIPT -->
+<script>
+
     const BASE_URL = window.location.origin;
 
+
+    // LOGIN FUNCTION
     function login() {
 
-        let email = document.getElementById("email").value;
-        let password = document.getElementById("password").value;
+        const email = document.getElementById("email").value.trim();
 
-        let msg = document.getElementById("status");
-        msg.innerText = "Checking...";
-        msg.style.color = "white";
+        const password = document.getElementById("password").value;
+
+        const msg = document.getElementById("status");
+
+        const loginButton = document.querySelector(".auth-submit");
+
+
+        if (!email || !password) {
+
+            msg.innerText = "Please enter your email and password.";
+            msg.style.color = "#E5484D";
+
+            return;
+        }
+
+
+        msg.innerText = "Checking your credentials...";
+        msg.style.color = "#0F766E";
+
+        loginButton.disabled = true;
+        loginButton.innerText = "Signing in...";
+
 
         fetch(BASE_URL + "/user/login", {
+
             method: "POST",
+
             headers: {
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify({
+
                 email: email,
                 password: password
+
             })
+
         })
+
+
         .then(res => {
-            if (res.ok) return res.json();
-            else throw new Error("Invalid");
+
+            if (res.ok) {
+
+                return res.json();
+
+            }
+
+            throw new Error("Invalid credentials");
+
         })
+
+
         .then(data => {
 
             localStorage.setItem("username", data.name);
 
-            msg.innerText = "✅ Login Success";
-            msg.style.color = "lime";
+            msg.innerText = "Login successful! Redirecting...";
+            msg.style.color = "#16A34A";
 
+            // Clear password from the login form
+            document.getElementById("password").value = "";
+
+            // Prevent returning to the login page through this history entry
             setTimeout(() => {
-                window.location.href = "dashboard.html";
-            }, 1000);
+
+                window.location.replace("dashboard.html");
+
+            }, 800);
+
         })
-        .catch(err => {
-            msg.innerText = "❌ Invalid Email or Password";
-            msg.style.color = "red";
+
+
+        .catch(error => {
+
+            msg.innerText = "Invalid email or password.";
+            msg.style.color = "#E5484D";
+
+            loginButton.disabled = false;
+            loginButton.innerHTML = 'Sign in <span>→</span>';
+
         });
+
     }
 
-    function goToRegister(){
-        window.location.href = "register.html";
+
+
+    // PASSWORD VISIBILITY
+    function togglePassword() {
+
+        const input = document.getElementById("password");
+
+        const button = document.getElementById("passwordToggle");
+
+        const isPassword = input.type === "password";
+
+
+        input.type = isPassword ? "text" : "password";
+
+        button.textContent = isPassword ? "Hide" : "Show";
+
+        button.setAttribute(
+            "aria-label",
+            isPassword ? "Hide password" : "Show password"
+        );
+
     }
-</script></body>
+
+
+
+    // REGISTER NAVIGATION
+    function goToRegister() {
+
+        window.location.href = "register.html";
+
+    }
+
+
+
+    // ENTER KEY LOGIN
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+
+            login();
+
+        }
+
+    });
+
+</script>
+
+</body>
 </html>
