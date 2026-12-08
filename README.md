@@ -104,6 +104,8 @@ The project demonstrates the integration of frontend technologies, Spring Boot R
 
 > **Important:** WhatsApp sharing opens a pre-filled message. The user must manually press the Send button. Messages are not automatically delivered by the application.
 
+> **Safety Notice:** SafeWalk is an academic project and demonstration application. It is not a replacement for official emergency services.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -365,3 +367,73 @@ SafeWalk uses server-side HTTP session management.
 - Passwords are hashed using BCrypt before storage.
 
 **Important:** Authenticated API requests must retain and send the session cookie created during login. The SOS and contact controllers derive the user ID from the server-side session rather than trusting a user ID supplied by the client.
+---
+
+## 📂 Project Structure
+
+```text
+Safewalk/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/com/example/safewalk/
+│   │   │   ├── config/
+│   │   │   │   ├── CorsConfig.java
+│   │   │   │   └── PasswordConfig.java
+│   │   │   │
+│   │   │   ├── controller/
+│   │   │   │   ├── UserController.java
+│   │   │   │   ├── ContactController.java
+│   │   │   │   └── SOSController.java
+│   │   │   │
+│   │   │   ├── model/
+│   │   │   │   ├── User.java
+│   │   │   │   ├── Contact.java
+│   │   │   │   └── SOSAlert.java
+│   │   │   │
+│   │   │   ├── repository/
+│   │   │   │   ├── UserRepository.java
+│   │   │   │   ├── ContactRepository.java
+│   │   │   │   └── SOSRepository.java
+│   │   │   │
+│   │   │   └── SafewalkApplication.java
+│   │   │
+│   │   └── resources/
+│   │       ├── static/
+│   │       │   ├── css/
+│   │       │   │   └── safewalk.css
+│   │       │   ├── index.html
+│   │       │   ├── login.html
+│   │       │   ├── register.html
+│   │       │   ├── dashboard.html
+│   │       │   ├── addcontact.html
+│   │       │   ├── viewcontacts.html
+│   │       │   ├── icon.png
+│   │       │   └── manifest.json
+│   │       │
+│   │       └── application.properties
+│   │
+│   └── test/
+│       └── java/com/example/safewalk/
+│           └── SafewalkApplicationTests.java
+│
+├── screenshots/
+├── pom.xml
+├── Dockerfile
+├── mvnw
+├── mvnw.cmd
+└── README.md
+```
+
+### Package Responsibilities
+
+| Package | Responsibility |
+|---|---|
+| config | CORS and password encoder configuration |
+| controller | Handles REST API requests |
+| model | Defines database entity classes |
+| repository | Handles database operations using Spring Data JPA |
+| resources/static | Contains frontend HTML, CSS and static assets |
+| resources | Contains application configuration |
+
+
