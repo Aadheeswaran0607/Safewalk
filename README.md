@@ -152,7 +152,6 @@ SafeWalk follows a client-server architecture.
                           ▼
              ┌──────────────────────────┐
              │       FRONTEND           │
-             │                          │
              │       HTML / CSS         │
              │       JavaScript         │
              └────────────┬─────────────┘
@@ -162,7 +161,6 @@ SafeWalk follows a client-server architecture.
                           ▼
              ┌──────────────────────────┐
              │       BACKEND            │
-             │                          │
              │       Java               │
              │       Spring Boot        │
              │       REST APIs          │
@@ -171,7 +169,6 @@ SafeWalk follows a client-server architecture.
                           ▼
              ┌──────────────────────────┐
              │       DATA ACCESS        │
-             │                          │
              │       Spring Data JPA    │
              │       Hibernate ORM      │
              └────────────┬─────────────┘
@@ -179,6 +176,79 @@ SafeWalk follows a client-server architecture.
                           ▼
              ┌──────────────────────────┐
              │       DATABASE           │
-             │                          │
              │       MySQL              │
              └──────────────────────────┘
+```
+
+---
+
+## 💻 Getting Started
+
+Follow these steps to run SafeWalk on your local machine.
+
+### Prerequisites
+
+- Java JDK 17
+- MySQL Server
+- Git
+- IntelliJ IDEA (recommended)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Aadheeswaran0607/Safewalk.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd Safewalk
+```
+
+### 2. Create the MySQL Database
+
+Open MySQL and execute:
+
+```sql
+CREATE DATABASE safewalk;
+```
+
+### 3. Configure Database Password
+
+SafeWalk uses the following database configuration:
+
+| Setting | Value |
+|---|---|
+| Database | safewalk |
+| Username | root |
+| Password | DB_PASSWORD environment variable |
+| MySQL Port | 3306 |
+| Application Port | 8081 |
+
+In Windows PowerShell, set your MySQL password:
+
+```powershell
+$env:DB_PASSWORD="your_mysql_password"
+```
+
+Replace the placeholder with your actual MySQL password.
+
+### 4. Run the Application
+
+From the project root directory, execute:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Once the application starts, open:
+
+http://localhost:8081
+
+### Important Configuration Notes
+
+- Database configuration is maintained in `src/main/resources/application.properties`.
+- Hibernate is configured with `ddl-auto=update` to update the database schema.
+- Never commit actual database passwords or credentials to GitHub.
+
+---
