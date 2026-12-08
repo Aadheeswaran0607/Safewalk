@@ -252,3 +252,116 @@ http://localhost:8081
 - Never commit actual database passwords or credentials to GitHub.
 
 ---
+
+## 🔌 API Documentation
+
+SafeWalk provides RESTful APIs using Spring Boot controllers.
+
+**Base URL (Local):**
+
+`http://localhost:8081`
+
+### User Management APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/user/register` | Register a new user |
+| POST | `/user/login` | Authenticate user and create HTTP session |
+| GET | `/user/me` | Retrieve authenticated user details |
+| POST | `/user/logout` | Invalidate the current session |
+
+### Emergency Contact APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/contact/add` | Add an emergency contact |
+| GET | `/contact/all` | Retrieve contacts belonging to the authenticated user |
+
+### SOS APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/sos/alert` | Create an SOS alert |
+| GET | `/sos/all` | Retrieve SOS alerts belonging to the authenticated user |
+
+---
+
+### Sample API Requests
+
+#### 1. User Registration
+
+`POST /user/register`
+
+```json
+{
+  "name": "Arun",
+  "email": "arun@example.com",
+  "password": "Example@12345",
+  "phone": "9876543210"
+}
+```
+
+**Success:** `201 Created`
+
+#### 2. User Login
+
+`POST /user/login`
+
+```json
+{
+  "email": "arun@example.com",
+  "password": "Example@12345"
+}
+```
+
+**Success:** `200 OK`
+
+A successful login creates a server-side HTTP session.
+
+#### 3. Get Current User
+
+`GET /user/me`
+
+Returns the authenticated user's ID, name, email and phone number.
+
+#### 4. Add Emergency Contact
+
+`POST /contact/add`
+
+```json
+{
+  "name": "Emergency Contact",
+  "phone": "9876543210"
+}
+```
+
+**Success:** `201 Created`
+
+#### 5. Create SOS Alert
+
+`POST /sos/alert`
+
+```json
+{
+  "location": "https://maps.google.com/?q=11.6643,78.1460",
+  "message": "I need help. This is an emergency."
+}
+```
+
+**Success:** `201 Created`
+
+---
+
+### 🔐 Session Management
+
+SafeWalk uses server-side HTTP session management.
+
+- Successful login creates a new HTTP session.
+- The authenticated user's ID and name are stored in the session.
+- Existing sessions are invalidated before a fresh login session is created.
+- Contact and SOS APIs verify the authenticated user through the session.
+- Session inactivity timeout is configured to 30 minutes.
+- Logout invalidates the current session.
+- Passwords are hashed using BCrypt before storage.
+
+**Important:** Authenticated API requests must retain and send the session cookie created during login. The SOS and contact controllers derive the user ID from the server-side session rather than trusting a user ID supplied by the client.
