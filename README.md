@@ -24,6 +24,59 @@ A Java Full Stack application designed to help users manage emergency contacts a
 
 ---
 
+## 📸 Application Screenshots
+
+Explore the SafeWalk application interface and its key features.
+
+### Landing Page
+
+<p align="center">
+  <img src="screenshots/01-landing-page.webp" width="850" alt="SafeWalk Landing Page"/>
+</p>
+
+### How SafeWalk Works
+
+<p align="center">
+  <img src="screenshots/02-how-it-works.webp" width="850" alt="How SafeWalk Works"/>
+</p>
+
+### Application Features
+
+<p align="center">
+  <img src="screenshots/03-features.webp" width="850" alt="SafeWalk Features"/>
+</p>
+
+### User Authentication
+
+<p align="center">
+  <img src="screenshots/04-registration.webp" width="850" alt="Registration Page"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/05-login.webp" width="850" alt="Login Page"/>
+</p>
+
+### User Dashboard
+
+<p align="center">
+  <img src="screenshots/06-dashboard.webp" width="850" alt="SafeWalk Dashboard"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/07-dashboard-sos.webp" width="850" alt="SOS Dashboard"/>
+</p>
+
+### Emergency Contact Management
+
+<p align="center">
+  <img src="screenshots/08-add-emergency-contact.webp" width="850" alt="Add Emergency Contact"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/09-emergency-contacts.webp" width="850" alt="Emergency Contacts"/>
+</p>
+
+---
 ## 📌 Project Overview
 
 **SafeWalk** is a Java Full Stack personal safety web application developed to provide users with a simple way to manage emergency contacts and share their current location during emergencies.
